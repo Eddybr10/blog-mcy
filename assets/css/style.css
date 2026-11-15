@@ -1410,11 +1410,14 @@ html, body {
 }
 
 /* ==========================================================================
-   ARTICLE DATA TABLES & BADGES (For findings, CMDB, etc.)
+   ARTICLE DATA TABLES & BADGES (For findings, CMDB, SLA, etc.)
    ========================================================================== */
 .table-responsive {
   width: 100%;
-  overflow-x: auto;
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(560px, 80vh);
+  container-type: inline-size;
   margin: 1.75rem 0;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-card);
@@ -1422,20 +1425,41 @@ html, body {
   -webkit-overflow-scrolling: touch;
 }
 
+.table-responsive:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
 .article-table {
   width: 100%;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   text-align: left;
   font-size: 0.92rem;
 }
 
+.article-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+}
+
 .article-table th {
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-card);
   color: var(--text-main);
   font-family: var(--font-heading);
   font-weight: 700;
   padding: 0.85rem 1rem;
   border-bottom: 2px solid var(--border-card);
+}
+
+.article-table tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  background: var(--bg-surface);
+  font-weight: 600;
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .article-table td {
@@ -1445,12 +1469,14 @@ html, body {
   vertical-align: top;
 }
 
-.article-table tr:last-child td {
+.article-table tr:last-child td,
+.article-table tr:last-child th {
   border-bottom: none;
 }
 
-.article-table tr:hover td {
-  background: rgba(0, 242, 254, 0.02);
+.article-table tr:hover td,
+.article-table tr:hover tbody th {
+  background: rgba(0, 242, 254, 0.03);
 }
 
 .badge-severity {
@@ -1461,6 +1487,13 @@ html, body {
   font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.badge-severity.critical {
+  background: rgba(244, 63, 94, 0.18);
+  color: #fb7185;
+  border: 1px solid rgba(244, 63, 94, 0.4);
 }
 
 .badge-severity.medium {
@@ -1480,5 +1513,6 @@ html, body {
   color: #ef4444;
   border: 1px solid rgba(239, 68, 68, 0.3);
 }
+
 
 

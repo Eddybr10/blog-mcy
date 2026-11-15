@@ -17,7 +17,9 @@
 | **Curso Actual** | Configuración de activos y gestión de vulnerabilidad |
 | **Repositorio GitHub** | [https://github.com/Eddybr10/blog-mcy](https://github.com/Eddybr10/blog-mcy) |
 | **Sitio en Producción** | [https://blog-mcy.onrender.com/](https://blog-mcy.onrender.com/) |
-| **Publicación Blog #1 (Nueva)** | [https://blog-mcy.onrender.com/posts/blog-1-gestion-activos-riesgo.html](https://blog-mcy.onrender.com/posts/blog-1-gestion-activos-riesgo.html) |
+| **Publicación Blog #2 (Nueva)** | [https://blog-mcy.onrender.com/posts/blog-2-gestion-vulnerabilidades-amenazas.html](https://blog-mcy.onrender.com/posts/blog-2-gestion-vulnerabilidades-amenazas.html) |
+| **Entregable Canvas Blog #2** | `Actividad_Blog2_A01797283.PDF` (Generador: `entrega-pdf-blog2.html`) |
+| **Publicación Blog #1** | [https://blog-mcy.onrender.com/posts/blog-1-gestion-activos-riesgo.html](https://blog-mcy.onrender.com/posts/blog-1-gestion-activos-riesgo.html) |
 | **Entregable Canvas Blog #1** | `Actividad_Blog1_A01797283.PDF` (Generador: `entrega-pdf-blog1.html`) |
 | **Publicación Blog #0 (Previa)** | [https://blog-mcy.onrender.com/posts/blog-0-hola-mundo.html](https://blog-mcy.onrender.com/posts/blog-0-hola-mundo.html) |
 | **Entregable Canvas Blog #0** | `Actividad_Blog0_A01797283.PDF` (Generador: `entrega-pdf.html`) |

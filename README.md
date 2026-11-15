@@ -3,7 +3,7 @@
 > **Maestría en Ciberseguridad (MCY) — Tecnológico de Monterrey**  
 > Trimestre: Septiembre - Diciembre 2026  
 > Materia: **Configuración de activos y gestión de vulnerabilidad**  
-> Publicaciones activas: **Blog #0 (Hola Mundo)** & **Blog #1 (Gestión de Activos y Riesgo)**  
+> Publicaciones activas: **Blog #0 (Hola Mundo)**, **Blog #1 (Gestión de Activos y Riesgo)** & **Blog #2 (Gestión de Vulnerabilidades y Amenazas)**  
 
 Bienvenido al repositorio del blog personal y académico de **Eduardo Flores Yépez** (Ingeniero en Computación, Especialista Senior en Tecnología/eCommerce y estudiante de la Maestría en Ciberseguridad en el Tec de Monterrey).
 
@@ -47,15 +47,19 @@ URL pública en producción:
 
 > ⚠️ **IMPORTANTE:** La rúbrica y las instrucciones de Canvas exigen entregar un archivo PDF que contenga la **liga (URL) directa a la publicación, NO a la página principal del blog**.
 
-### 1. Entregable Blog #1 (`Actividad_Blog1_A01797283.PDF`)
-- **Liga directa:** `https://blog-mcy.onrender.com/posts/blog-1-gestion-activos-riesgo.html`
+### 1. Entregable Blog #2 (`Actividad_Blog2_A01797283.PDF`)
+- **Liga directa:** `https://blog-mcy.onrender.com/posts/blog-2-gestion-vulnerabilidades-amenazas.html`
 - **Cómo generarlo:**
-  1. Abre en tu navegador `http://localhost:8000/entrega-pdf-blog1.html` o `entrega-pdf-blog1.html`.
+  1. Abre en tu navegador `http://localhost:8000/entrega-pdf-blog2.html` o `entrega-pdf-blog2.html`.
   2. Haz clic en **"🖨️ Imprimir / Guardar como PDF"**.
   3. En la ventana de impresión, selecciona **"Guardar como PDF"**, márgenes mínimos/ninguno y activar **"Gráficos de fondo"**.
-  4. Nómbralo: `Actividad_Blog1_A01797283.PDF`.
+  4. Nómbralo: `Actividad_Blog2_A01797283.PDF`.
 
-### 2. Entregable Blog #0 (`Actividad_Blog0_A01797283.PDF`)
+### 2. Entregable Blog #1 (`Actividad_Blog1_A01797283.PDF`)
+- **Liga directa:** `https://blog-mcy.onrender.com/posts/blog-1-gestion-activos-riesgo.html`
+- **Generador:** `entrega-pdf-blog1.html`.
+
+### 3. Entregable Blog #0 (`Actividad_Blog0_A01797283.PDF`)
 - **Liga directa:** `https://blog-mcy.onrender.com/posts/blog-0-hola-mundo.html`
 - **Generador:** `entrega-pdf.html` (o el archivo PDF ya generado `Actividad_Blog0_A01797283.PDF`).
 
@@ -63,10 +67,12 @@ URL pública en producción:
 
 ## 🌟 Estructura del Proyecto
 
-- **`index.html`**: Portada principal con estética Cyberpunk/Dark mode, métricas clave, tarjeta de Blog #1 (destacada) y Blog #0.
+- **`index.html`**: Portada principal con estética Cyberpunk/Dark mode, métricas clave, tarjetas de Blog #2 (destacada), Blog #1 y Blog #0.
+- **`posts/blog-2-gestion-vulnerabilidades-amenazas.html`**: Entrada de la Actividad Blog #2 (Descubrimiento, validación, CVSS/KEV/EPSS, prioridades P1–P4, gestión de exposición, eCommerce y 10 referencias APA).
 - **`posts/blog-1-gestion-activos-riesgo.html`**: Entrada de la Actividad Blog #1 (Gestión de activos, CMDB, líneas base, Zero Day Coffee, control de cambios, HostedScan y 12 referencias APA).
 - **`posts/blog-0-hola-mundo.html`**: Entrada de la Actividad Blog #0 (Hola Mundo, trayectoria, eCommerce y reflexión de blogging).
 - **`about.html`**: Biografía detallada, evolución de puestos en CLOE, stack técnico e información académica.
+- **`entrega-pdf-blog2.html`**: Generador del documento oficial de entrega de Blog #2 con tabla de rúbrica de 100 puntos.
 - **`entrega-pdf-blog1.html`**: Generador del documento oficial de entrega de Blog #1 con tabla de rúbrica de 100 puntos.
 - **`entrega-pdf.html`**: Generador del documento oficial de entrega de Blog #0.
 - **`assets/`**: Hojas de estilo CSS con tokens modernos, JS interactivo y assets gráficos en alta definición.

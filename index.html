@@ -25,6 +25,7 @@
       <nav>
         <ul class="nav-links">
           <li><a href="index.html" class="active">Inicio</a></li>
+          <li><a href="posts/blog-2-gestion-vulnerabilidades-amenazas.html">Blog #2</a></li>
           <li><a href="posts/blog-1-gestion-activos-riesgo.html">Blog #1</a></li>
           <li><a href="posts/blog-0-hola-mundo.html">Blog #0</a></li>
           <li><a href="about.html">Sobre mí</a></li>
@@ -57,14 +58,14 @@
           </p>
 
           <div style="display: flex; gap: 0.85rem; flex-wrap: wrap;">
-            <a href="posts/blog-1-gestion-activos-riesgo.html" class="btn-cta">
-              🛡️ Leer Blog #1: Gestión de Activos
+            <a href="posts/blog-2-gestion-vulnerabilidades-amenazas.html" class="btn-cta">
+              🛡️ Leer Blog #2: Vulnerabilidades y Amenazas
             </a>
-            <a href="posts/blog-0-hola-mundo.html" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.55rem 1.15rem; border: 1px solid var(--border-card); border-radius: var(--radius-sm); color: var(--text-main); font-weight: 500;">
+            <a href="posts/blog-1-gestion-activos-riesgo.html" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.55rem 1.15rem; border: 1px solid var(--border-card); border-radius: var(--radius-sm); color: var(--text-main); font-weight: 500;">
+              Blog #1: Gestión de Activos
+            </a>
+            <a href="posts/blog-0-hola-mundo.html" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.55rem 1.15rem; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); color: var(--text-muted); font-size: 0.9rem;">
               Blog #0: Hola Mundo
-            </a>
-            <a href="about.html" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.55rem 1.15rem; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); color: var(--text-muted); font-size: 0.9rem;">
-              Sobre mí &rarr;
             </a>
           </div>
         </div>
@@ -72,7 +73,7 @@
         <div class="hero-avatar-box">
           <img src="assets/img/eduardo-avatar.jpg" alt="Eduardo Flores Yépez" class="hero-avatar-img">
           <div class="avatar-badge-tag">
-            <span>🛡️ DevSecOps & Blue Team</span>
+            <span>🛡️ DevSecOps &amp; Blue Team</span>
           </div>
         </div>
       </div>
@@ -106,12 +107,45 @@
           <h2>Bitácora de Ciberseguridad</h2>
         </div>
         <div>
-          <span style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent-cyan);">2 Publicaciones Activas</span>
+          <span style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent-cyan);">3 Publicaciones Activas</span>
         </div>
       </div>
 
-      <!-- Tarjeta Destacada de Blog #1 (Nueva) -->
-      <article class="featured-post-card" style="margin-bottom: 2rem; border-color: rgba(0, 242, 254, 0.3);">
+      <!-- Tarjeta Destacada de Blog #2 (Nueva) -->
+      <article class="featured-post-card" style="margin-bottom: 2rem; border-color: rgba(0, 242, 254, 0.38);">
+        <div class="featured-img-wrap">
+          <a href="posts/blog-2-gestion-vulnerabilidades-amenazas.html">
+            <img src="assets/img/vulnerability-management-hero.jpg" alt="Blog #2 Gestión de Vulnerabilidades y Amenazas">
+          </a>
+        </div>
+        <div class="featured-content">
+          <div class="post-meta">
+            <span class="post-tag" style="background: rgba(0, 242, 254, 0.15); border-color: var(--accent-cyan); color: var(--accent-cyan);">NUEVA &bull; Actividad Blog #2</span>
+            <span>15 Nov 2026</span>
+            <span>&bull;</span>
+            <span>Módulo 2</span>
+          </div>
+          <h3 class="featured-title">
+            <a href="posts/blog-2-gestion-vulnerabilidades-amenazas.html">
+              Blog #2: Gestión de vulnerabilidades y amenazas — De encontrar fallas a tomar decisiones
+            </a>
+          </h3>
+          <p class="featured-excerpt">
+            Reflexión personal del Módulo 2 sobre cómo evolucionar del escaneo aislado a la toma de decisiones justificadas: descubrimiento y validación en Zero Day Coffee, diferenciación entre CVSS, CISA KEV y EPSS, prioridades P1–P4 con SLA y control de cambios, transición a la gestión de exposición y aplicación real en APIs y checkout de eCommerce.
+          </p>
+          <div style="display: flex; gap: 0.8rem; align-items: center; flex-wrap: wrap;">
+            <a href="posts/blog-2-gestion-vulnerabilidades-amenazas.html" class="btn-cta" style="font-size: 0.85rem; padding: 0.5rem 1rem;">
+              Leer publicación completa &rarr;
+            </a>
+            <a href="entrega-pdf-blog2.html" style="font-size: 0.82rem; color: var(--text-dim); text-decoration: underline; font-family: var(--font-mono);">
+              📄 Ver entregable PDF Canvas
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Tarjeta de Blog #1 -->
+      <article class="featured-post-card" style="margin-bottom: 2rem; opacity: 0.96;">
         <div class="featured-img-wrap">
           <a href="posts/blog-1-gestion-activos-riesgo.html">
             <img src="assets/img/asset-management-hero.jpg" alt="Blog #1 Gestión de Activos y Riesgo">
@@ -119,7 +153,7 @@
         </div>
         <div class="featured-content">
           <div class="post-meta">
-            <span class="post-tag" style="background: rgba(0, 242, 254, 0.15); border-color: var(--accent-cyan); color: var(--accent-cyan);">NUEVA &bull; Actividad Blog #1</span>
+            <span class="post-tag">Actividad Blog #1</span>
             <span>18 Oct 2026</span>
             <span>&bull;</span>
             <span>Módulo 1</span>
@@ -133,8 +167,8 @@
             Reflexión personal del Módulo 1 sobre inventarios accionables vs listas estáticas, modelado de dependencias en CMDB y líneas base en el proyecto Zero Day Coffee, control de cambios y el análisis crítico de 7 hallazgos reales de seguridad con HostedScan y Google Gruyere.
           </p>
           <div style="display: flex; gap: 0.8rem; align-items: center; flex-wrap: wrap;">
-            <a href="posts/blog-1-gestion-activos-riesgo.html" class="btn-cta" style="font-size: 0.85rem; padding: 0.5rem 1rem;">
-              Leer publicación completa &rarr;
+            <a href="posts/blog-1-gestion-activos-riesgo.html" class="btn-cta" style="font-size: 0.85rem; padding: 0.5rem 1rem; background: transparent; border: 1px solid var(--border-card); color: var(--text-main) !important;">
+              Leer Blog #1 &rarr;
             </a>
             <a href="entrega-pdf-blog1.html" style="font-size: 0.82rem; color: var(--text-dim); text-decoration: underline; font-family: var(--font-mono);">
               📄 Ver entregable PDF Canvas
@@ -144,7 +178,7 @@
       </article>
 
       <!-- Tarjeta de Blog #0 -->
-      <article class="featured-post-card" style="opacity: 0.95;">
+      <article class="featured-post-card" style="opacity: 0.92;">
         <div class="featured-img-wrap">
           <a href="posts/blog-0-hola-mundo.html">
             <img src="assets/img/cybersecurity-hero.jpg" alt="Blog #0 Hola Mundo">
@@ -176,22 +210,28 @@
         </div>
       </article>
 
-      <!-- Próximas Entradas del Trimestre -->
+      <!-- Módulos del Curso -->
       <div style="margin-top: 3.5rem;">
         <span class="section-label">Módulos del Curso</span>
-        <h3 style="margin-top: 0.2rem; margin-bottom: 1.5rem;">Próximas temáticas en esta bitácora:</h3>
+        <h3 style="margin-top: 0.2rem; margin-bottom: 1.5rem;">Progreso y temáticas en esta bitácora:</h3>
 
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem;">
-          <div class="metric-card" style="opacity: 0.85;">
-            <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent-indigo); margin-bottom: 0.5rem;">MÓDULO 2 &bull; PRÓXIMAMENTE</div>
-            <h4 style="margin: 0 0 0.5rem; font-size: 1.1rem;">Operaciones de Seguridad: Blue Team, SOC & SIEM</h4>
-            <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0;">Monitoreo defensivo, correlación de logs, detección de anomalías y orquestación con SOAR.</p>
+          <div class="metric-card" style="border-color: rgba(16, 185, 129, 0.35);">
+            <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent-emerald); margin-bottom: 0.5rem;">MÓDULO 1 &bull; PUBLICADO</div>
+            <h4 style="margin: 0 0 0.5rem; font-size: 1.1rem;">Fundamentos de Gestión de Activos y Riesgo</h4>
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0;">Inventario operativo en Snipe-IT, dependencias CMDB, líneas base, control de cambios y escaneo DAST pasivo.</p>
+          </div>
+
+          <div class="metric-card" style="border-color: rgba(0, 242, 254, 0.4);">
+            <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent-cyan); margin-bottom: 0.5rem;">MÓDULO 2 &bull; PUBLICADO</div>
+            <h4 style="margin: 0 0 0.5rem; font-size: 1.1rem;">Gestión de Vulnerabilidades y Amenazas</h4>
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0;">Descubrimiento, validación, priorización con CVSS/KEV/EPSS, SLAs P1–P4 y transición hacia Gestión de Exposición.</p>
           </div>
 
           <div class="metric-card" style="opacity: 0.85;">
-            <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent-emerald); margin-bottom: 0.5rem;">MÓDULO 3 &bull; PRÓXIMAMENTE</div>
-            <h4 style="margin: 0 0 0.5rem; font-size: 1.1rem;">DevSecOps y Seguridad en el Ciclo de Software</h4>
-            <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0;">Integración de controles SAST/DAST, protección de cadenas de suministro y cloud security.</p>
+            <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent-indigo); margin-bottom: 0.5rem;">SIGUIENTES MÓDULOS &bull; EN CURSO</div>
+            <h4 style="margin: 0 0 0.5rem; font-size: 1.1rem;">DevSecOps, Remediación Continua y Gobernanza</h4>
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0;">Integración de seguridad en el ciclo de software, automatización de respuesta y resiliencia operativa.</p>
           </div>
         </div>
       </div>
@@ -210,6 +250,7 @@
       </div>
       <ul class="footer-nav">
         <li><a href="index.html">Inicio</a></li>
+        <li><a href="posts/blog-2-gestion-vulnerabilidades-amenazas.html">Blog #2</a></li>
         <li><a href="posts/blog-1-gestion-activos-riesgo.html">Blog #1</a></li>
         <li><a href="posts/blog-0-hola-mundo.html">Blog #0</a></li>
         <li><a href="about.html">Sobre mí</a></li>

@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog #2: Gestión de vulnerabilidades y amenazas — De encontrar fallas a tomar decisiones | Eduardo Flores Yépez</title>
+  <meta name="description" content="Reflexión académica de Eduardo Flores Yépez para la Maestría en Ciberseguridad (MCY) en el Tec de Monterrey sobre el Módulo 2: gestión de vulnerabilidades y amenazas, CVSS, KEV, EPSS, Zero Day Coffee y gestión de exposición.">
+  <meta name="author" content="Eduardo Flores Yépez">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
+</head>
+<body>
+  <!-- Barra de progreso de lectura superior -->
+  <div id="reading-progress"></div>
+
+  <!-- Orbes decorativos de fondo -->
+  <div class="bg-glow-orb"></div>
+  <div class="bg-glow-orb-2"></div>
+
+  <!-- Encabezado y Navegación Principal -->
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="../index.html" class="logo-brand">
+        <span class="logo-badge">EF</span>
+        <span>Eduardo Flores Yépez</span>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="../index.html">Inicio</a></li>
+          <li><a href="blog-2-gestion-vulnerabilidades-amenazas.html" class="active">Blog #2</a></li>
+          <li><a href="blog-1-gestion-activos-riesgo.html">Blog #1</a></li>
+          <li><a href="blog-0-hola-mundo.html">Blog #0</a></li>
+          <li><a href="../about.html">Sobre mí</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="theme-toggle" class="theme-toggle-btn" aria-label="Cambiar tema">
+          <!-- Icono inyectado por JS -->
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="article-container" id="article-content">
+      
+      <!-- Cabecera del Artículo -->
+      <header class="post-header">
+        <div class="post-breadcrumbs">
+          <a href="../index.html">Inicio</a> <span>/</span> <a href="../index.html#articulos">Publicaciones</a> <span>/</span> <span>Blog #2</span>
+        </div>
+
+        <div class="post-meta">
+          <span class="post-tag">Maestría en Ciberseguridad (MCY)</span>
+          <span class="post-tag">Configuración de Activos y Gestión de Vulnerabilidad</span>
+          <span class="post-tag">Actividad Blog #2</span>
+        </div>
+
+        <h1 class="post-headline">
+          Gestión de vulnerabilidades y amenazas: de encontrar fallas a tomar decisiones
+        </h1>
+
+        <p style="font-size: 1.15rem; color: var(--text-muted); line-height: 1.6; margin-top: -0.5rem; margin-bottom: 1.5rem;">
+          Reflexión personal sobre el Módulo 2: Gestión de Vulnerabilidades y Amenazas. Cómo evolucionar del escaneo reactivo hacia la priorización justificada (CVSS, KEV y EPSS), la remediación controlada y la gestión de exposición en entornos empresariales y de comercio electrónico.
+        </p>
+
+        <div class="post-author-bar">
+          <div class="author-info-group">
+            <img src="../assets/img/eduardo-avatar.jpg" alt="Eduardo Flores Yépez" class="author-thumb">
+            <div>
+              <div class="author-name">Eduardo Flores Yépez</div>
+              <div class="author-role">Ingeniero en Computación | Matrícula: A01797283 | MCY @ Tec de Monterrey</div>
+            </div>
+          </div>
+
+          <div style="text-align: right;">
+            <div style="font-size: 0.85rem; color: var(--text-dim); font-family: var(--font-mono);">
+              15 de noviembre de 2026
+            </div>
+            <div id="reading-time" style="font-size: 0.82rem; color: var(--accent-cyan); font-weight: 500;">
+              Calculando lectura...
+            </div>
+          </div>
+        </div>
+
+        <!-- Botón rápido para copiar enlace permalink -->
+        <div style="margin-top: -0.5rem; margin-bottom: 1.5rem; display: flex; justify-content: flex-end;">
+          <button id="copy-permalink-btn" style="background: none; border: 1px dashed var(--border-card); color: var(--text-muted); font-size: 0.82rem; padding: 0.4rem 0.8rem; border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+            </svg>
+            Copiar enlace directo (Permalink)
+          </button>
+        </div>
+      </header>
+
+      <!-- Imagen Principal del Artículo con Atribución -->
+      <figure class="article-hero-media">
+        <img src="../assets/img/vulnerability-management-hero.jpg" alt="Visualización conceptual de Gestión de Vulnerabilidades, Matriz CVSS/KEV/EPSS y Superficie de Exposición Cibernética">
+      </figure>
+
+      <!-- Cuadro de Atribución según lineamientos de Ken Bauer -->
+      <aside class="attribution-card">
+        <strong>Atribución de recurso visual:</strong> Obra conceptual original <em>"Threat Prioritization Matrix &amp; Exposure Management Architecture"</em>, diseñada y producida digitalmente bajo licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a> para este blog académico. Siguiendo las directrices de atribución de <a href="https://blog.kenbauer.me/2020/08/12/attribution-assignment/" target="_blank" rel="noopener">Bauer (2020)</a>, este gráfico ilustra la convergencia entre telemetría de vulnerabilidades (CVSS, CISA KEV, EPSS), criticidad de activos de negocio y decisiones de remediación verificable.
+      </aside>
+
+      <!-- Tabla de Contenido -->
+      <div class="toc-box">
+        <div class="toc-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="8" y1="6" x2="21" y2="6"></line>
+            <line x1="8" y1="12" x2="21" y2="12"></line>
+            <line x1="8" y1="18" x2="21" y2="18"></line>
+            <line x1="3" y1="6" x2="3.01" y2="6"></line>
+            <line x1="3" y1="12" x2="3.01" y2="12"></line>
+            <line x1="3" y1="18" x2="3.01" y2="18"></line>
+          </svg>
+          Índice de la reflexión
+        </div>
+        <ol class="toc-list">
+          <li><a href="#introduccion-gestion">1. Introducción: Identificar una vulnerabilidad no significa que ya se esté gestionando</a></li>
+          <li><a href="#inventario-a-vulnerabilidades">2. Del inventario de activos al programa de vulnerabilidades: El caso Zero Day Coffee</a></li>
+          <li><a href="#descubrimiento-validacion">3. Mi aportación: Descubrimiento, validación y límites éticos del alcance</a></li>
+          <li><a href="#severidad-vs-riesgo">4. La severidad técnica no es lo mismo que el riesgo para el negocio (CVSS, KEV y EPSS)</a></li>
+          <li><a href="#corregir-sin-detener">5. Corregir sin detener el negocio: Remediación, SLAs y control de cambios</a></li>
+          <li><a href="#vulnerabilidades-a-exposicion">6. De la gestión de vulnerabilidades a la gestión de exposición</a></li>
+          <li><a href="#aplicacion-profesional">7. Cómo aplicaría estos aprendizajes en mi trabajo (eCommerce, APIs y Checkout)</a></li>
+          <li><a href="#habitos-y-metricas">8. Qué cambiaría en mi forma de trabajar: Hábitos, métricas y gobernanza</a></li>
+          <li><a href="#conclusion">9. Conclusión: De producir alertas a reducir el riesgo de forma verificable</a></li>
+          <li><a href="#referencias">10. Fuentes y Referencias Consultadas</a></li>
+        </ol>
+      </div>
+
+      <!-- CUERPO PRINCIPAL DEL ARTÍCULO -->
+
+      <!-- SECCIÓN 1: INTRODUCCIÓN -->
+      <section id="introduccion-gestion">
+        <h2>1. Introducción: Identificar una vulnerabilidad no significa que ya se esté gestionando</h2>
+        <p>
+          Durante el segundo módulo de la materia <em>Configuración de activos y gestión de vulnerabilidad</em> trabajé un tema que, aunque en apariencia es eminentemente técnico, tiene consecuencias directas sobre la continuidad operativa de cualquier organización: cómo identificar vulnerabilidades, determinar con rigor cuáles representan un riesgo prioritario y darles seguimiento trazable hasta comprobar con evidencia que fueron atendidas.
+        </p>
+        <p>
+          Al comenzar el módulo, era fácil pensar en la gestión de vulnerabilidades principalmente como una secuencia lineal de escanear equipos, obtener un listado de hallazgos y aplicar actualizaciones. Sin embargo, al profundizar en las lecturas y desarrollar el proyecto colaborativo del módulo me quedó mucho más claro que <strong>el verdadero reto no es generar reportes extensos, sino convertir esos resultados técnicos en decisiones justificadas</strong>. Un escáner automatizado puede detectar decenas o cientos de problemas en cuestión de minutos, pero no necesariamente indica cuál debe atenderse primero si desconoce la arquitectura defensiva y la importancia de cada sistema para el negocio.
+        </p>
+        <p>
+          Esta distinción entre <em>detectar</em> y <em>gestionar</em> fue una de las ideas más valiosas de todo el módulo. Además, me permitió conectar de inmediato lo aprendido con mi práctica profesional en el desarrollo de software y la operación de plataformas de comercio electrónico, donde una corrección de seguridad mal ejecutada o desplegada sin pruebas puede provocar una interrupción transaccional tan severa como la vulnerabilidad que se intenta solucionar.
+        </p>
+
+        <div class="callout-box">
+          <div class="callout-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+            Eje Rector del Módulo 2
+          </div>
+          <p style="margin: 0; font-size: 0.93rem; color: var(--text-main);">
+            En esta reflexión vinculo la propuesta académica del <strong>Proyecto #2: Programa integral de gestión de vulnerabilidades y su implementación</strong> (desarrollado en equipo sobre el caso ficticio <strong>Zero Day Coffee</strong>) con los fundamentos de <a href="#ref-1">Haber &amp; Hibbert (2018)</a> sobre vectores de ataque y métricas del programa, la transición hacia la gestión de exposición propuesta por <a href="#ref-2">Kaufmann (2024)</a>, y los estándares de priorización <a href="#ref-4">CISA KEV</a>, <a href="#ref-5">CVSS</a> y <a href="#ref-6">EPSS</a>.
+          </p>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 2: DEL INVENTARIO AL PROGRAMA -->
+      <section id="inventario-a-vulnerabilidades">
+        <h2>2. Del inventario de activos al programa de vulnerabilidades: El caso Zero Day Coffee</h2>
+        <p>
+          En el primer módulo trabajamos la gestión de activos, las líneas base de configuración y el control de cambios (<a href="blog-1-gestion-activos-riesgo.html">ver Blog #1</a>). En este segundo módulo retomamos esa base estructural para responder la siguiente pregunta crítica: <strong>ahora que sabemos qué tecnología tiene la organización, ¿cómo identificamos qué tan expuesta está y qué hacemos exactamente con esa información?</strong>
+        </p>
+        <p>
+          La actividad integradora fue el <strong>Proyecto #2: Programa integral de gestión de vulnerabilidades y su implementación</strong>, formulado como una propuesta académica en equipo sobre <strong>Zero Day Coffee</strong>, una empresa ficticia de cafeterías con 11 sucursales en la Ciudad de México. En este escenario, la operación diaria depende de terminales de punto de venta (POS), un sistema ERP central, infraestructura de red en sucursales y una aplicación móvil de lealtad que procesa datos personales de clientes.
+        </p>
+        <p>
+          Nuestra propuesta partió de un diagnóstico de madurez que ubicó a la empresa en un nivel inicial y reactivo: evaluaciones esporádicas sin calendario fijo, atención centrada únicamente en el puntaje CVSS aislado y ausencia de acuerdos de nivel de servicio (SLA) para la remediación. Como fortaleza heredada de la fase previa, el escenario ya contemplaba un inventario de activos registrado en <strong>Snipe-IT</strong> y un flujo formal de control de cambios.
+        </p>
+        <p>
+          Diseñar esta continuidad me demostró que un inventario jamás es un documento que se genera una sola vez y se archiva para cumplir un requisito. Es una fuente viva de referencia que debe mantenerse actualizada para cruzar cada vulnerabilidad detectada contra el activo afectado, su sucursal o ubicación lógica, su propietario responsable, su nivel de criticidad y el servicio de negocio que soporta. Si un activo no figura en el inventario o sus metadatos son obsoletos, incluso el hallazgo técnico más preciso corre el riesgo de quedar huérfano y sin seguimiento.
+        </p>
+      </section>
+
+      <!-- SECCIÓN 3: MI APORTACIÓN -->
+      <section id="descubrimiento-validacion">
+        <h2>3. Mi aportación: Descubrimiento, validación y límites éticos del alcance</h2>
+        <p>
+          Dentro del trabajo colaborativo del equipo me correspondió estructurar la fase de <strong>descubrimiento y priorización de vulnerabilidades</strong>. Mi enfoque consistió en organizar el ciclo operativo alrededor de tres preguntas rectoras: <strong>¿qué debilidad existe?, ¿qué activos concretos están afectados? y ¿qué tan urgente es atenderla según su riesgo real?</strong>
+        </p>
+        <p>
+          Para evitar la ceguera de depender de una sola herramienta de escaneo, en la propuesta planteé combinar múltiples fuentes de inteligencia y técnicas de evaluación con cadencias definidas:
+        </p>
+        <ul>
+          <li><strong>Monitoreo diario de inteligencia:</strong> Revisión continua de boletines de seguridad de fabricantes y del catálogo de vulnerabilidades explotadas conocidas (<a href="#ref-4">CISA KEV</a>).</li>
+          <li><strong>Evaluación perimetral semanal:</strong> Escaneos automatizados sobre los servicios e interfaces expuestos directamente a Internet.</li>
+          <li><strong>Escaneos internos mensuales escalonados:</strong> Evaluaciones programadas por grupos de activos en las 11 sucursales para no saturar los enlaces locales.</li>
+          <li><strong>Auditoría de líneas base y pre-producción:</strong> Revisión de configuraciones críticas frente a sus líneas base aprobadas (<a href="#ref-3">CIS Controls v8.1</a>) y pruebas de seguridad sobre la aplicación de lealtad antes de liberar nuevas versiones relevantes.</li>
+          <li><strong>Verificación post-remediación:</strong> Comprobación técnica obligatoria posterior a cada corrección aplicada.</li>
+        </ul>
+
+        <h3>El alcance autorizado y el cuidado de la operación</h3>
+        <p>
+          Un aspecto formativo fundamental fue delimitar con precisión las fronteras éticas, legales y operativas de las pruebas. Por ejemplo, establecimos explícitamente que los dispositivos personales de los clientes conectados a la red Wi-Fi de invitados quedan fuera del alcance autorizado de escaneo; lo que sí se audita es la infraestructura administrada por Zero Day Coffee y la correcta segmentación VLAN entre la red de invitados y la red corporativa/POS.
+        </p>
+        <p>
+          Del mismo modo, para las terminales POS y componentes transaccionales sensibles, propusimos que los escaneos se planifiquen en ventanas controladas evitando pruebas agresivas o invasivas que puedan bloquear servicios en horario comercial. Esta decisión reafirmó un principio clave de la maestría: <strong>contar con una herramienta técnica capaz de lanzar una prueba no significa que sea correcto ejecutarla sin autorización formal ni sin evaluar antes su impacto operativo</strong>.
+        </p>
+
+        <h3>La etapa de validación técnica</h3>
+        <p>
+          Asimismo, incorporé un filtro explícito de validación antes de abrir tickets masivos de remediación. Los escáneres automáticos suelen arrojar falsos positivos, lecturas de banners desactualizadas o hallazgos duplicados. Por ello, propusimos contrastar las versiones reales instaladas y los controles activos con los avisos oficiales de los fabricantes y registros como la <a href="#ref-7">National Vulnerability Database (NVD)</a>. Un hallazgo pendiente de confirmar no debe disparar cambios precipitados como si fuera una vulnerabilidad comprobada, pero tampoco puede descartarse asumiendo sin pruebas que el activo está seguro.
+        </p>
+      </section>
+
+      <!-- SECCIÓN 4: SEVERIDAD VS RIESGO -->
+      <section id="severidad-vs-riesgo">
+        <h2>4. La severidad técnica no es lo mismo que el riesgo para el negocio (CVSS, KEV y EPSS)</h2>
+        <p>
+          Probablemente el aprendizaje conceptual y práctico más valioso de esta actividad fue comprender cómo se complementan y en qué se diferencian tres pilares modernos de evaluación: <strong>CVSS, KEV y EPSS</strong>. Aunque los tres apoyan la toma de decisiones, responden a preguntas fundamentalmente distintas:
+        </p>
+
+        <div tabindex="0" role="region" aria-labelledby="caption-metricas-vuln" class="table-responsive">
+          <table class="article-table">
+            <caption id="caption-metricas-vuln" style="caption-side: top; text-align: left; padding: 0.75rem 1rem; font-family: var(--font-mono); font-size: 0.82rem; color: var(--accent-cyan); border-bottom: 1px solid var(--border-subtle);">
+              Tabla 1. Comparativa de marcos de referencia para la priorización técnica y contextual de vulnerabilidades
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Marco / Métrica</th>
+                <th scope="col">Pregunta que Responde</th>
+                <th scope="col">Alcance y Naturaleza</th>
+                <th scope="col">Limitación si se usa de forma aislada</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><span class="badge-severity medium">CVSS</span><br><small style="color: var(--text-dim);">FIRST</small></th>
+                <td><em>¿Qué tan severa es técnicamente la falla intrínseca?</em></td>
+                <td>Califica de 0.0 a 10.0 las características técnicas de una vulnerabilidad (complejidad de acceso, privilegios requeridos, impacto CIA).</td>
+                <td>No sabe si la vulnerabilidad se está explotando en la vida real ni si el activo afectado es un servidor de pruebas o el motor de pagos.</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="badge-severity critical">KEV</span><br><small style="color: var(--text-dim);">CISA</small></th>
+                <td><em>¿Existe evidencia confirmada de explotación activa?</em></td>
+                <td>Catálogo curado por CISA de vulnerabilidades que ya han sido explotadas activamente por atacantes en entornos reales.</td>
+                <td>Es un indicador retrospectivo de amenaza real confirmada; requiere verificar primero si el componente vulnerable aplica realmente a nuestro activo.</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="badge-severity low">EPSS</span><br><small style="color: var(--text-dim);">FIRST</small></th>
+                <td><em>¿Cuál es la probabilidad estadística de explotación próxima?</em></td>
+                <td>Estima la probabilidad (0% a 100%) de que una vulnerabilidad publicada sea explotada en la red global en los siguientes 30 días.</td>
+                <td>Es una estimación estadística general, no una predicción determinista de un ataque dirigido contra nuestra organización específica.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          Ninguna de estas tres fuentes sustituye por sí sola el contexto del negocio. Por ejemplo, una vulnerabilidad con puntuación CVSS de 9.1 alojada en un servidor de laboratorio aislado y sin datos reales no representa el mismo riesgo empresarial que una vulnerabilidad con CVSS de 6.5 presente en una interfaz pública que interviene en el cobro con tarjeta o procesa datos personales (<a href="#ref-8">PCI DSS v4.0.1</a>).
+        </p>
+        <p>
+          Por ello, en la propuesta para Zero Day Coffee diseñamos una matriz de clasificación documentada en cuatro niveles (<strong>P1 Urgente, P2 Alta, P3 Media y P4 Baja</strong>) que articula severidad técnica, explotación conocida o probable, exposición de red e impacto operativo. La intención no era inventar una fórmula pseudo-matemática rígida, sino construir reglas claras que permitieran justificar ante Seguridad, TI y Dirección por qué ciertos hallazgos exigen intervención inmediata.
+        </p>
+      </section>
+
+      <!-- SECCIÓN 5: CORREGIR SIN DETENER EL NEGOCIO -->
+      <section id="corregir-sin-detener">
+        <h2>5. Corregir sin detener el negocio: Remediación, SLAs y control de cambios</h2>
+        <p>
+          Otro aprendizaje crucial del módulo fue interiorizar que <strong>remediar no equivale únicamente a instalar parches de software</strong>. En un programa maduro, el tratamiento de una vulnerabilidad contempla distintas respuestas técnicas y de gestión: aplicar la actualización o parche oficial, mitigar temporalmente mediante controles compensatorios (reglas de WAF, listas de control de acceso, desactivación de un módulo innecesario), aislar o segmentar el activo, retirar un componente obsoleto o, en casos excepcionales y debidamente documentados, formalizar una aceptación temporal del riesgo con fecha de vencimiento y firma del responsable.
+        </p>
+        <p>
+          Para el escenario académico de Zero Day Coffee, nuestro equipo propuso acuerdos de nivel de servicio (SLA) iniciales alineados a cada prioridad:
+        </p>
+
+        <div tabindex="0" role="region" aria-labelledby="caption-sla-zdc" class="table-responsive">
+          <table class="article-table">
+            <caption id="caption-sla-zdc" style="caption-side: top; text-align: left; padding: 0.75rem 1rem; font-family: var(--font-mono); font-size: 0.82rem; color: var(--accent-cyan); border-bottom: 1px solid var(--border-subtle);">
+              Tabla 2. Niveles de prioridad y objetivos de atención (SLA) propuestos para el caso académico Zero Day Coffee
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Prioridad</th>
+                <th scope="col">Criterio de Clasificación Contextual</th>
+                <th scope="col">SLA Propuesto</th>
+                <th scope="col">Protocolo de Acción y Control de Cambios</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><span class="badge-severity critical">P1 &bull; Urgente</span></th>
+                <td>Vulnerabilidad en KEV o severidad crítica en activo de alta criticidad (POS, ERP, API expuesta a Internet) sin control compensatorio efectivo.</td>
+                <td><strong>72 horas</strong><br><small style="color: var(--text-dim);">Contención desde la confirmación</small></td>
+                <td>Contención inmediata al confirmar el hallazgo; cambio de emergencia (ECAB), validación en piloto rápido, plan de rollback y verificación obligatoria.</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="badge-severity high">P2 &bull; Alta</span></th>
+                <td>Severidad alta o EPSS elevado en activos críticos internos o servicios expuestos con mitigación parcial.</td>
+                <td><strong>7 días calendario</strong></td>
+                <td>Cambio normal prioritario; prueba previa en sucursal o equipo piloto, ventana de mantenimiento programada y reescaneo de cierre.</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="badge-severity medium">P3 &bull; Media</span></th>
+                <td>Vulnerabilidades moderadas en activos internos o de criticidad media sin explotación activa conocida.</td>
+                <td><strong>30 días calendario</strong></td>
+                <td>Integración en el ciclo mensual de mantenimiento; actualización de línea base si modifica parámetros de configuración.</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="badge-severity low">P4 &bull; Baja</span></th>
+                <td>Debilidades de bajo impacto en activos no críticos o entornos aislados de baja exposición.</td>
+                <td><strong>90 días calendario</strong></td>
+                <td>Atención mediante cambios estándar durante ventanas regulares de actualización y seguimiento trimestral.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          Estos plazos son objetivos diseñados específicamente para la propuesta académica de Zero Day Coffee (no reglas universales de un estándar externo), e incluyen una precisión operativa importante: <strong>en una prioridad P1, las acciones de contención deben iniciar desde el momento mismo de la confirmación</strong>, sin esperar pasivamente a que se consuman las 72 horas del plazo de remediación definitiva.
+        </p>
+        <p>
+          Relacionar esta etapa con el control de cambios fue revelador. Imaginemos que se publica una actualización de seguridad urgente para el sistema operativo de las terminales POS: si el equipo de TI la despliega de forma simultánea y sin pruebas en las 11 sucursales y el parche rompe la compatibilidad con el periférico de cobro, la cadena entera detendría sus ventas. La ruta profesional consiste en validar primero en un equipo piloto representativo, programar una ventana de mantenimiento fuera de horas pico, asegurar respaldos verificados y contar con un plan de reversión probado. <strong>La ciberseguridad también está obligada a proteger la disponibilidad del negocio</strong>.
+        </p>
+
+        <pre><code>// Flujo de estados diferenciados en la gestión de un hallazgo (Trazabilidad completa)
+[1. Hallazgo Detectado] ──► [2. Hallazgo Validado (Sin falso positivo)]
+       │
+       ▼
+[3. Ticket Asignado (P1-P4 + SLA)] ──► [4. Solicitud de Cambio Implementada (Piloto + Rollback)]
+       │
+       ▼
+[5. Reescaneo / Evidencia Técnica de Verificación] ──► [6. Vulnerabilidad Cerrada + Línea Base Actualizada]</code></pre>
+
+        <p>
+          Un principio en el que insistimos como equipo es que <strong>un hallazgo validado, un ticket atendido, un cambio implementado y una vulnerabilidad corregida son estados distintos</strong>. Jamás debe cerrarse una vulnerabilidad únicamente porque un administrador reportó en un ticket que ya instaló el parche o porque se cerró la solicitud de cambio; el cierre definitivo exige comprobar mediante un reescaneo, una inspección de versión o evidencia técnica equivalente que la debilidad desapareció sin introducir regresiones.
+        </p>
+      </section>
+
+      <!-- SECCIÓN 6: GESTIÓN DE EXPOSICIÓN -->
+      <section id="vulnerabilidades-a-exposicion">
+        <h2>6. De la gestión de vulnerabilidades a la gestión de exposición</h2>
+        <p>
+          Las lecturas asignadas en el módulo enriquecieron de manera decisiva este marco práctico. En <em>Asset Attack Vectors</em>, <a href="#ref-1">Haber y Hibbert (2018)</a> (capítulos 10, 11, 12, 14 y 16) abordan cómo estructurar un programa de gestión de vulnerabilidades que integre los distintos vectores de ataque de los activos, los mecanismos de remediación y el gobierno basado en métricas. Revisar estos capítulos me hizo cambiar de criterio sobre un punto clave: antes pensaba que el éxito de un programa dependía sobre todo de la potencia técnica del escáner; sin embargo, los autores muestran cómo los cuellos de botella reales suelen estar en la coordinación operativa, el manejo de excepciones y la falta de indicadores que midan la reducción efectiva del riesgo a lo largo del ciclo de vida del activo.
+        </p>
+        <p>
+          Por su parte, los capítulos 2 y 3 de <em>Moving from Vulnerability Management to Exposure Management</em>, de <a href="#ref-2">Kaufmann (2024)</a>, plantean una evolución conceptual profunda. La lectura me llevó a cuestionar la visión fragmentada de los reportes tradicionales: conocer las vulnerabilidades individuales (CVEs) de cada servidor es necesario, pero comprender la <strong>exposición real</strong> exige analizar cómo se interconectan los activos, los permisos de identidad, los servicios accesibles, las desviaciones de configuración y las posibles rutas de ataque (<em>attack paths</em>).
+        </p>
+
+        <blockquote>
+          <p>"Dos hallazgos de severidad moderada en sistemas interconectados pueden representar un riesgo crítico si, al encadenarse, habilitan un movimiento lateral directo hacia la base de datos transaccional del negocio. Gestionar la exposición significa dejar de ver filas aisladas en una hoja de cálculo y empezar a analizar la superficie de ataque como un grafo vivo."</p>
+        </blockquote>
+
+        <p>
+          Al mismo tiempo, esta perspectiva exige rigor analítico para no sobredimensionar lo que una herramienta automatizada puede demostrar por sí sola: que un escáner detecte una vulnerabilidad potencial en un paquete no equivale automáticamente a que exista una ruta de explotación confirmada, del mismo modo que la ausencia de CVEs críticos no garantiza que una arquitectura mal configurada esté libre de exposición.
+        </p>
+      </section>
+
+      <!-- SECCIÓN 7: APLICACIÓN EN EL TRABAJO -->
+      <section id="aplicacion-profesional">
+        <h2>7. Cómo aplicaría estos aprendizajes en mi trabajo (eCommerce, APIs y Checkout)</h2>
+        <p>
+          Como especialista e ingeniero enfocado en plataformas de comercio electrónico en producción, encuentro una conexión inmediata entre este módulo y los retos reales que enfrentamos al operar ecosistemas transaccionales con VTEX IO, microservicios en Node.js/React, pasarelas de pago y sincronizaciones de datos hacia Azure SQL y sistemas CRM.
+        </p>
+
+        <h3>Caso 1: Exposición en APIs e integraciones de datos de clientes</h3>
+        <p>
+          En un entorno de eCommerce donde múltiples servicios intercambian información de pedidos y perfiles de clientes, detectar un aviso de seguridad en una biblioteca de backend no se resuelve simplemente ejecutando una actualización automática en producción. Aplicando la metodología del módulo, el flujo riguroso implica:
+        </p>
+        <ol>
+          <li><strong>Acotar el contexto del activo:</strong> Identificar qué endpoints específicos utilizan la biblioteca vulnerable, qué tipo de datos transitan por ellos (PII, historiales de compra, tokens de sesión) y si el servicio está expuesto públicamente o detrás de un API Gateway autenticado.</li>
+          <li><strong>Evaluar la explotación y exposición:</strong> Contrastar el CVE con KEV y EPSS, verificando si la función vulnerable es realmente invocada en nuestro código (análisis de alcanzabilidad).</li>
+          <li><strong>Validar sin romper integraciones legítimas:</strong> Probar el parche en un ambiente de <em>staging</em> verificando que los webhooks con el ERP y el CRM continúen procesando payloads sin degradación, documentando la actualización de la línea base y ejecutando pruebas posteriores al despliegue.</li>
+        </ol>
+
+        <h3>Caso 2: Dependencias en el flujo crítico de Checkout</h3>
+        <p>
+          Otro escenario cotidiano ocurre cuando una auditoría de dependencias reporta una vulnerabilidad en un componente vinculado al flujo de <em>checkout</em> o integración de medios de pago. Aquí la tensión entre seguridad y disponibilidad es máxima: una actualización precipitada en viernes comercial puede interrumpir la conversión de ventas; postergarla sin análisis puede comprometer la seguridad transaccional.
+        </p>
+        <p>
+          La solución que me llevo de este módulo es articular la matriz de priorización con el control de cambios: aplicar si es necesario un control compensatorio inmediato en la capa de borde/CDN, validar el paquete actualizado en un entorno controlado con pruebas funcionales automatizadas de principio a fin, liberar mediante despliegue gradual (<em>canary release</em>) en ventana de bajo tráfico y mantener preparado el comando de reversión inmediata.
+        </p>
+
+        <div class="callout-box security">
+          <div class="callout-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            Automatización con Supervisión Humana
+          </div>
+          <p style="margin: 0; font-size: 0.92rem; color: var(--text-main);">
+            En mi práctica de automatización de procesos, veo un enorme potencial en vincular el inventario de servicios con fuentes de inteligencia (API de CISA KEV / NVD) y el sistema de tickets del equipo. Sin embargo, este módulo me dejó claro que <strong>la automatización debe acelerar la detección y el enriquecimiento del contexto, nunca sustituir el criterio humano</strong> de quien comprende la arquitectura y el impacto en el negocio para confirmar si un aviso aplica realmente y cómo debe remediarse.
+          </p>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 8: QUÉ CAMBIARÍA EN MI FORMA DE TRABAJAR -->
+      <section id="habitos-y-metricas">
+        <h2>8. Qué cambiaría en mi forma de trabajar: Hábitos, métricas y gobernanza</h2>
+        <p>
+          Al hacer un balance personal de este segundo módulo, identifico tres hábitos profesionales concretos que busco consolidar en mi práctica diaria:
+        </p>
+        <ul>
+          <li><strong>Primero — Visibilidad de dependencias antes de evaluar riesgos:</strong> No analizar un hallazgo técnico en el vacío, sino mapear siempre qué activos, APIs y flujos de negocio dependen del componente señalado.</li>
+          <li><strong>Segundo — Justificación explícita de prioridades y responsables:</strong> Registrar documentalmente por qué a un hallazgo se le asigna prioridad P1, P2, P3 o P4 (combinando severidad, explotación y criticidad del activo) y quién es el custodio responsable de su atención.</li>
+          <li><strong>Tercero — Verificación técnica obligatoria antes del cierre:</strong> Erradicar la costumbre de dar por cerrado un riesgo solo porque el cambio fue desplegado; exigir siempre evidencia de reescaneo o validación técnica de que la vulnerabilidad fue efectivamente mitigada.</li>
+        </ul>
+
+        <h3>Métricas que miden madurez real, no volumen de alertas</h3>
+        <p>
+          También transformé mi forma de entender los indicadores de un programa de seguridad. Contar cuántas vulnerabilidades encontró un escáner en el mes dice muy poco sobre si la organización está más protegida. En cambio, en el proyecto de Zero Day Coffee propusimos métricas orientadas a la gobernanza y mejora continua que aplicaría directamente en entornos reales:
+        </p>
+        <ul>
+          <li><strong>Cobertura efectiva de evaluación:</strong> Porcentaje de activos registrados en el inventario/CMDB que son evaluados dentro de la ventana programada.</li>
+          <li><strong>Cumplimiento de SLA por prioridad (P1–P4) y envejecimiento de backlog:</strong> Proporción de vulnerabilidades remediadas dentro del plazo objetivo y seguimiento puntual de hallazgos vencidos.</li>
+          <li><strong>Porcentaje de cierres respaldados con evidencia de verificación:</strong> Garantía de que cada ticket cerrado cuenta con comprobación técnica posterior a la corrección.</li>
+          <li><strong>Tasa de excepciones y riesgos aceptados vigentes:</strong> Control estricto de los hallazgos que operan con controles compensatorios para asegurar que se revisen antes de su fecha de expiración.</li>
+        </ul>
+        <p>
+          Hoy tengo claro que ninguna empresa puede aspirar de forma realista a mantener «cero vulnerabilidades» de manera permanente, porque los sistemas evolucionan a diario y siempre existen restricciones técnicas, presupuestales y operativas. Lo que sí distingue a una organización madura es <strong>conocer su exposición, priorizar con criterios transparentes y consistentes, remediar sin destruir la disponibilidad y documentar con responsabilidad las decisiones sobre aquellos riesgos que no puede eliminar de inmediato</strong>.
+        </p>
+      </section>
+
+      <!-- SECCIÓN 9: CONCLUSIÓN -->
+      <section id="conclusion">
+        <h2>9. Conclusión: De producir alertas a reducir el riesgo de forma verificable</h2>
+        <p>
+          El Módulo 2 me permitió tender un puente definitivo entre el análisis técnico de ciberseguridad y la gestión operativa del negocio. Antes de ejecutar cualquier acción correctiva, es indispensable conocer el activo en su inventario, validar técnicamente el hallazgo para descartar ruido, dimensionar la exposición real combinando CVSS, KEV y EPSS, y ponderar el impacto sobre los procesos críticos de la organización. Posteriormente, la remediación debe conducirse con la disciplina del control de cambios y cerrarse únicamente frente a evidencia verificable.
+        </p>
+        <p>
+          Desarrollar la sección de descubrimiento, validación y priorización dentro de la propuesta del equipo para <strong>Zero Day Coffee</strong> fue un ejercicio sumamente enriquecedor porque me obligó a traducir marcos teóricos y estándares internacionales en reglas operativas, alcances éticos y niveles de servicio comprensibles tanto para ingenieros como para tomadores de decisiones.
+        </p>
+        <p>
+          Me quedo con una convicción central que traslado tanto a los siguientes módulos de la Maestría en Ciberseguridad como a mi trabajo cotidiano en ingeniería de plataformas digitales: <strong>un buen programa de gestión de vulnerabilidades no se mide por la cantidad de alertas que produce, sino por su capacidad para transformar evidencia técnica en decisiones justificadas, correcciones verificables y reducción real del riesgo</strong>.
+        </p>
+      </section>
+
+      <!-- SECCIÓN 10: REFERENCIAS ACADÉMICAS -->
+      <section id="referencias" class="references-section">
+        <h3>10. Fuentes y Referencias Consultadas</h3>
+        <ol class="references-list">
+          <li id="ref-1">
+            Haber, M. J., &amp; Hibbert, B. (2018). <em>Asset attack vectors: Building effective vulnerability management strategies to protect organizations</em> (Caps. 10, 11, 12, 14 y 16). Apress. Recuperado de <a href="https://learning.oreilly.com/library/view/asset-attack-vectors/9781484236277/" target="_blank" rel="noopener">https://learning.oreilly.com/library/view/asset-attack-vectors/9781484236277/</a>
+          </li>
+          <li id="ref-2">
+            Kaufmann, M. J. (2024). <em>Moving from vulnerability management to exposure management</em> (Caps. 2 y 3). O'Reilly Media. Recuperado de <a href="https://learning.oreilly.com/library/view/moving-from-vulnerability/9781098173241/" target="_blank" rel="noopener">https://learning.oreilly.com/library/view/moving-from-vulnerability/9781098173241/</a>
+          </li>
+          <li id="ref-3">
+            Center for Internet Security (CIS). (2024). <em>CIS Critical Security Controls, v8.1 (Control 7: Continuous Vulnerability Management)</em>. Recuperado de <a href="https://www.cisecurity.org/controls/v8-1" target="_blank" rel="noopener">https://www.cisecurity.org/controls/v8-1</a>
+          </li>
+          <li id="ref-4">
+            Cybersecurity and Infrastructure Security Agency (CISA). (s. f.). <em>Known Exploited Vulnerabilities (KEV) Catalog</em>. U.S. Department of Homeland Security. Recuperado de <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">https://www.cisa.gov/known-exploited-vulnerabilities-catalog</a>
+          </li>
+          <li id="ref-5">
+            Forum of Incident Response and Security Teams (FIRST). (s. f.). <em>Common Vulnerability Scoring System (CVSS)</em>. Recuperado de <a href="https://www.first.org/cvss/" target="_blank" rel="noopener">https://www.first.org/cvss/</a>
+          </li>
+          <li id="ref-6">
+            Forum of Incident Response and Security Teams (FIRST). (s. f.). <em>Exploit Prediction Scoring System (EPSS)</em>. Recuperado de <a href="https://www.first.org/epss/" target="_blank" rel="noopener">https://www.first.org/epss/</a>
+          </li>
+          <li id="ref-7">
+            National Institute of Standards and Technology (NIST). (s. f.). <em>National Vulnerability Database (NVD)</em>. U.S. Department of Commerce. Recuperado de <a href="https://nvd.nist.gov/" target="_blank" rel="noopener">https://nvd.nist.gov/</a>
+          </li>
+          <li id="ref-8">
+            PCI Security Standards Council. (2024). <em>Payment Card Industry Data Security Standard (PCI DSS) v4.0.1</em>. Recuperado de <a href="https://www.pcisecuritystandards.org/document_library/" target="_blank" rel="noopener">https://www.pcisecuritystandards.org/document_library/</a>
+          </li>
+          <li id="ref-9">
+            Bauer, K. (2020, 12 de agosto). <em>Find and attribute images from Flickr</em>. Ken Bauer's Blog. Recuperado de <a href="https://blog.kenbauer.me/2020/08/12/attribution-assignment/" target="_blank" rel="noopener">https://blog.kenbauer.me/2020/08/12/attribution-assignment/</a>
+          </li>
+          <li id="ref-10">
+            Equipo de Proyecto — Módulo 2. (2026, 1 de noviembre). <em>Proyecto #2: Programa integral de gestión de vulnerabilidades y su implementación (Caso académico Zero Day Coffee)</em>. Maestría en Ciberseguridad, Tecnológico de Monterrey. Material académico de contexto del curso.
+          </li>
+        </ol>
+      </section>
+
+      <!-- Tarjeta Biográfica del Autor al pie del post -->
+      <footer class="author-bio-card">
+        <img src="../assets/img/eduardo-avatar.jpg" alt="Eduardo Flores Yépez" class="author-bio-avatar">
+        <div class="author-bio-text">
+          <h3>Sobre Eduardo Flores Yépez</h3>
+          <p>
+            Ingeniero en Computación (Matrícula: A01797283) y estudiante de la Maestría en Ciberseguridad en el Tecnológico de Monterrey. Especialista Senior de Tecnología y Comercio Electrónico en CLOE Moda, con trayectoria en optimización de arquitecturas transaccionales, VTEX IO, pipelines de datos en Azure SQL y defensa de perímetros web (Blue Team, Gestión de Exposición &amp; DevSecOps).
+          </p>
+          <div style="display: flex; gap: 1rem; font-size: 0.88rem; flex-wrap: wrap;">
+            <a href="../about.html" style="font-weight: 600;">Ver trayectoria completa &rarr;</a>
+            <a href="blog-1-gestion-activos-riesgo.html" style="color: var(--text-muted);">&larr; Leer Blog #1 (Gestión de Activos)</a>
+            <a href="https://github.com/Eddybr10" target="_blank" rel="noopener" style="color: var(--text-dim);">GitHub: Eddybr10</a>
+            <a href="https://blog-mcy.onrender.com" target="_blank" rel="noopener" style="color: var(--text-dim);">Sitio en Render</a>
+          </div>
+        </div>
+      </footer>
+
+    </article>
+  </main>
+
+  <!-- Pie de Página General -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div>
+        <p style="margin: 0; font-weight: 500;">Eduardo Flores Yépez &copy; <span class="current-year">2026</span></p>
+        <p style="margin: 0; font-size: 0.8rem; color: var(--text-dim);">
+          Maestría en Ciberseguridad (MCY) — Tecnológico de Monterrey
+        </p>
+      </div>
+      <ul class="footer-nav">
+        <li><a href="../index.html">Inicio</a></li>
+        <li><a href="blog-2-gestion-vulnerabilidades-amenazas.html">Blog #2</a></li>
+        <li><a href="blog-1-gestion-activos-riesgo.html">Blog #1</a></li>
+        <li><a href="blog-0-hola-mundo.html">Blog #0</a></li>
+        <li><a href="../about.html">Sobre mí</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>
