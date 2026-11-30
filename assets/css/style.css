@@ -407,14 +407,37 @@ blockquote p:last-child {
   margin-bottom: 1rem;
 }
 
-.post-breadcrumbs {
+.post-breadcrumbs,
+.post-breadcrumbs ol {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 0.4rem;
   font-size: 0.85rem;
   color: var(--text-dim);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.post-breadcrumbs {
   margin-bottom: 1.25rem;
+}
+
+.post-breadcrumbs ol > li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.post-breadcrumbs ol > li + li::before {
+  content: "/" / "";
+  color: var(--text-dim);
+}
+
+.post-breadcrumbs a[aria-current="page"] {
+  color: var(--accent-cyan);
+  font-weight: 600;
 }
 
 .hero-tag-pulse {

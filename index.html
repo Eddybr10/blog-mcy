@@ -22,9 +22,10 @@
         <span>Eduardo Flores Yépez</span>
       </a>
 
-      <nav>
+      <nav aria-label="Navegación principal">
         <ul class="nav-links">
-          <li><a href="index.html" class="active">Inicio</a></li>
+          <li><a href="index.html" class="active" aria-current="page">Inicio</a></li>
+          <li><a href="posts/blog-3-superficie-ataque-exposicion.html">Blog #3</a></li>
           <li><a href="posts/blog-2-gestion-vulnerabilidades-amenazas.html">Blog #2</a></li>
           <li><a href="posts/blog-1-gestion-activos-riesgo.html">Blog #1</a></li>
           <li><a href="posts/blog-0-hola-mundo.html">Blog #0</a></li>
@@ -58,14 +59,14 @@
           </p>
 
           <div style="display: flex; gap: 0.85rem; flex-wrap: wrap;">
-            <a href="posts/blog-2-gestion-vulnerabilidades-amenazas.html" class="btn-cta">
-              🛡️ Leer Blog #2: Vulnerabilidades y Amenazas
+            <a href="posts/blog-3-superficie-ataque-exposicion.html" class="btn-cta">
+              🛡️ Leer Blog #3: Superficie de Ataque (ASM)
             </a>
-            <a href="posts/blog-1-gestion-activos-riesgo.html" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.55rem 1.15rem; border: 1px solid var(--border-card); border-radius: var(--radius-sm); color: var(--text-main); font-weight: 500;">
-              Blog #1: Gestión de Activos
+            <a href="posts/blog-2-gestion-vulnerabilidades-amenazas.html" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.55rem 1.15rem; border: 1px solid var(--border-card); border-radius: var(--radius-sm); color: var(--text-main); font-weight: 500;">
+              Blog #2: Vulnerabilidades
             </a>
-            <a href="posts/blog-0-hola-mundo.html" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.55rem 1.15rem; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); color: var(--text-muted); font-size: 0.9rem;">
-              Blog #0: Hola Mundo
+            <a href="posts/blog-1-gestion-activos-riesgo.html" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.55rem 1.15rem; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); color: var(--text-muted); font-size: 0.9rem;">
+              Blog #1: Activos
             </a>
           </div>
         </div>
@@ -107,12 +108,45 @@
           <h2>Bitácora de Ciberseguridad</h2>
         </div>
         <div>
-          <span style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent-cyan);">3 Publicaciones Activas</span>
+          <span style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent-cyan);">4 Publicaciones Activas</span>
         </div>
       </div>
 
-      <!-- Tarjeta Destacada de Blog #2 (Nueva) -->
-      <article class="featured-post-card" style="margin-bottom: 2rem; border-color: rgba(0, 242, 254, 0.38);">
+      <!-- Tarjeta Destacada de Blog #3 (Nueva) -->
+      <article class="featured-post-card" style="margin-bottom: 2rem; border-color: rgba(0, 242, 254, 0.42);">
+        <div class="featured-img-wrap">
+          <a href="posts/blog-3-superficie-ataque-exposicion.html">
+            <img src="assets/img/attack-surface-management-hero.jpg" alt="Blog #3 Gestión de Superficies de Ataque (ASM)">
+          </a>
+        </div>
+        <div class="featured-content">
+          <div class="post-meta">
+            <span class="post-tag" style="background: rgba(0, 242, 254, 0.15); border-color: var(--accent-cyan); color: var(--accent-cyan);">NUEVA &bull; Actividad Blog #3</span>
+            <span>29 Nov 2026</span>
+            <span>&bull;</span>
+            <span>Módulo 3 / Cierre</span>
+          </div>
+          <h3 class="featured-title">
+            <a href="posts/blog-3-superficie-ataque-exposicion.html">
+              Blog #3: Lo que no vemos también representa un riesgo — Gestión de superficies de ataque (ASM)
+            </a>
+          </h3>
+          <p class="featured-excerpt">
+            Reflexión sobre el descubrimiento externo y la gestión de superficies de ataque (ASM) en el laboratorio de Meridiano Industrial (52.6% de hosts no inventariados, correlación Studio 5000 vs. ControlLogix 5570), contención vs. remediación en entornos OT/eCommerce, el caso Log4Shell (CVE-2021-44228) y la integración de los tres módulos del curso.
+          </p>
+          <div style="display: flex; gap: 0.8rem; align-items: center; flex-wrap: wrap;">
+            <a href="posts/blog-3-superficie-ataque-exposicion.html" class="btn-cta" style="font-size: 0.85rem; padding: 0.5rem 1rem;">
+              Leer publicación completa &rarr;
+            </a>
+            <a href="entrega-pdf-blog3.html" style="font-size: 0.82rem; color: var(--text-dim); text-decoration: underline; font-family: var(--font-mono);">
+              📄 Ver entregable PDF Canvas
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Tarjeta de Blog #2 -->
+      <article class="featured-post-card" style="margin-bottom: 2rem; opacity: 0.96;">
         <div class="featured-img-wrap">
           <a href="posts/blog-2-gestion-vulnerabilidades-amenazas.html">
             <img src="assets/img/vulnerability-management-hero.jpg" alt="Blog #2 Gestión de Vulnerabilidades y Amenazas">
@@ -120,7 +154,7 @@
         </div>
         <div class="featured-content">
           <div class="post-meta">
-            <span class="post-tag" style="background: rgba(0, 242, 254, 0.15); border-color: var(--accent-cyan); color: var(--accent-cyan);">NUEVA &bull; Actividad Blog #2</span>
+            <span class="post-tag">Actividad Blog #2</span>
             <span>15 Nov 2026</span>
             <span>&bull;</span>
             <span>Módulo 2</span>
@@ -134,8 +168,8 @@
             Reflexión personal del Módulo 2 sobre cómo evolucionar del escaneo aislado a la toma de decisiones justificadas: descubrimiento y validación en Zero Day Coffee, diferenciación entre CVSS, CISA KEV y EPSS, prioridades P1–P4 con SLA y control de cambios, transición a la gestión de exposición y aplicación real en APIs y checkout de eCommerce.
           </p>
           <div style="display: flex; gap: 0.8rem; align-items: center; flex-wrap: wrap;">
-            <a href="posts/blog-2-gestion-vulnerabilidades-amenazas.html" class="btn-cta" style="font-size: 0.85rem; padding: 0.5rem 1rem;">
-              Leer publicación completa &rarr;
+            <a href="posts/blog-2-gestion-vulnerabilidades-amenazas.html" class="btn-cta" style="font-size: 0.85rem; padding: 0.5rem 1rem; background: transparent; border: 1px solid var(--border-card); color: var(--text-main) !important;">
+              Leer Blog #2 &rarr;
             </a>
             <a href="entrega-pdf-blog2.html" style="font-size: 0.82rem; color: var(--text-dim); text-decoration: underline; font-family: var(--font-mono);">
               📄 Ver entregable PDF Canvas
@@ -145,7 +179,7 @@
       </article>
 
       <!-- Tarjeta de Blog #1 -->
-      <article class="featured-post-card" style="margin-bottom: 2rem; opacity: 0.96;">
+      <article class="featured-post-card" style="margin-bottom: 2rem; opacity: 0.94;">
         <div class="featured-img-wrap">
           <a href="posts/blog-1-gestion-activos-riesgo.html">
             <img src="assets/img/asset-management-hero.jpg" alt="Blog #1 Gestión de Activos y Riesgo">
@@ -213,25 +247,25 @@
       <!-- Módulos del Curso -->
       <div style="margin-top: 3.5rem;">
         <span class="section-label">Módulos del Curso</span>
-        <h3 style="margin-top: 0.2rem; margin-bottom: 1.5rem;">Progreso y temáticas en esta bitácora:</h3>
+        <h3 style="margin-top: 0.2rem; margin-bottom: 1.5rem;">Ciclo completo de la materia publicado en esta bitácora:</h3>
 
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem;">
           <div class="metric-card" style="border-color: rgba(16, 185, 129, 0.35);">
             <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent-emerald); margin-bottom: 0.5rem;">MÓDULO 1 &bull; PUBLICADO</div>
-            <h4 style="margin: 0 0 0.5rem; font-size: 1.1rem;">Fundamentos de Gestión de Activos y Riesgo</h4>
+            <h4 style="margin: 0 0 0.5rem; font-size: 1.1rem;">¿Qué tenemos? — Gestión de Activos y Riesgo</h4>
             <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0;">Inventario operativo en Snipe-IT, dependencias CMDB, líneas base, control de cambios y escaneo DAST pasivo.</p>
           </div>
 
-          <div class="metric-card" style="border-color: rgba(0, 242, 254, 0.4);">
-            <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent-cyan); margin-bottom: 0.5rem;">MÓDULO 2 &bull; PUBLICADO</div>
-            <h4 style="margin: 0 0 0.5rem; font-size: 1.1rem;">Gestión de Vulnerabilidades y Amenazas</h4>
+          <div class="metric-card" style="border-color: rgba(59, 130, 246, 0.35);">
+            <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent-blue); margin-bottom: 0.5rem;">MÓDULO 2 &bull; PUBLICADO</div>
+            <h4 style="margin: 0 0 0.5rem; font-size: 1.1rem;">¿Qué debilidades presenta? — Vulnerabilidades</h4>
             <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0;">Descubrimiento, validación, priorización con CVSS/KEV/EPSS, SLAs P1–P4 y transición hacia Gestión de Exposición.</p>
           </div>
 
-          <div class="metric-card" style="opacity: 0.85;">
-            <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent-indigo); margin-bottom: 0.5rem;">SIGUIENTES MÓDULOS &bull; EN CURSO</div>
-            <h4 style="margin: 0 0 0.5rem; font-size: 1.1rem;">DevSecOps, Remediación Continua y Gobernanza</h4>
-            <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0;">Integración de seguridad en el ciclo de software, automatización de respuesta y resiliencia operativa.</p>
+          <div class="metric-card" style="border-color: rgba(0, 242, 254, 0.45);">
+            <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent-cyan); margin-bottom: 0.5rem;">MÓDULO 3 &bull; PUBLICADO</div>
+            <h4 style="margin: 0 0 0.5rem; font-size: 1.1rem;">¿Qué exponemos realmente? — Superficie de Ataque</h4>
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0;">Descubrimiento externo ASM (Meridiano Industrial / Censys), correlación IT/OT, contención y retroalimentación continua.</p>
           </div>
         </div>
       </div>
@@ -250,6 +284,7 @@
       </div>
       <ul class="footer-nav">
         <li><a href="index.html">Inicio</a></li>
+        <li><a href="posts/blog-3-superficie-ataque-exposicion.html">Blog #3</a></li>
         <li><a href="posts/blog-2-gestion-vulnerabilidades-amenazas.html">Blog #2</a></li>
         <li><a href="posts/blog-1-gestion-activos-riesgo.html">Blog #1</a></li>
         <li><a href="posts/blog-0-hola-mundo.html">Blog #0</a></li>
